@@ -1,0 +1,86 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+<xacro:include filename="$(find robot_description)/urdf/robot/common_inertia.xacro"/>
+
+    <xacro:macro name = "laser_xacro" params = "xyz">
+        <!-- 机器人的激光雷达支撑杆 -->
+        <link name="laser_cylinder_link">
+            <visual>
+                <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+                <geometry>
+                    <cylinder radius="0.01" length="0.10" />
+                </geometry>
+                <material name="black">
+                    <color rgba="0 0 0 1.0"/>
+                </material>
+            </visual>
+            <collision>
+                <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+                <geometry>
+                    <cylinder radius="0.01" length="0.10" />
+                </geometry>
+                <material name="black">
+                    <color rgba="0 0 0 1.0"/>
+                </material>
+            </collision>
+
+            <!-- 机器人的惯性属性 -->
+            <xacro:cylinder_inertia m="0.05" r="0.01" h="0.10"/>
+        </link>
+
+        <!-- 机器人的激光雷达 -->
+        <link name="laser_link">
+            <visual>
+                <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+                <geometry>
+                    <cylinder radius="0.02" length="0.02" />
+                </geometry>
+                <material name="black">
+                    <color rgba="0 0 0 1.0"/>
+                </material>
+            </visual>
+
+            <!-- 碰撞属性 -->
+            <collision>
+                <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+                <geometry>
+                    <cylinder radius="0.02" length="0.02" />
+                </geometry>
+                <material name="black">
+                    <color rgba="0 0 0 1.0"/>
+                </material>
+            </collision>
+
+            <!-- 机器人的惯性属性 -->
+            <xacro:cylinder_inertia m="0.10" r="0.02" h="0.02"/>           
+        </link>
+
+        <!-- 激光雷达与支撑杆连接 -->
+        <joint name="laser_joint" type="fixed">
+            <!-- 父部件 -->
+            <parent link="laser_cylinder_link"/>
+            <!-- 子部件 -->
+            <child link="laser_link"/>
+            <origin xyz="0.0 0.0 0.05" rpy="0.0 0.0 0.0"/>
+        </joint>
+
+        <!-- 激光雷达与支撑杆连接 -->
+        <joint name="laser_cylinder_joint" type="fixed">
+            <!-- 父部件 -->
+            <parent link="base_link"/>
+            <!-- 子部件 -->
+            <child link="laser_cylinder_link"/>
+            <origin xyz="${xyz}" rpy="0.0 0.0 0.0"/>
+        </joint> 
+
+        <!-- Gazebo仿真参数, 设置颜色 -->
+        <gazebo reference="laser_cylinder_link">
+            <material>Gazebo/Black</material>
+        </gazebo>       
+        <gazebo reference="laser_link">
+            <material>Gazebo/Black</material>
+        </gazebo>    
+
+
+    </xacro:macro>
+</robot>

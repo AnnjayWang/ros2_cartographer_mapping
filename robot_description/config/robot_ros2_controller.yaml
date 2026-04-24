@@ -1,0 +1,79 @@
+controller_manager:
+  ros__parameters:
+    # 控制器管理器的更新频率，单位Hz
+    update_rate: 100  # Hz
+    # 是否使用仿真时间
+    use_sim_time: true
+
+    # 关节状态发布器配置
+    robot_joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+    # 力控制控制器配置
+    robot_effort_controller:
+      type: effort_controllers/JointGroupEffortController
+    # 差速驱动控制器配置
+    robot_diff_drive_controller:
+      type: diff_drive_controller/DiffDriveController
+
+
+robot_effort_controller:
+  ros__parameters:
+    # 指定受控的关节列表
+    joints:
+      - left_wheel_joint
+      - right_wheel_joint
+    # 命令接口类型，这里是力/扭矩控制
+    command_interfaces:
+      - effort
+    # 状态反馈接口类型
+    state_interfaces:
+      - position
+      - velocity
+      - effort
+
+
+robot_diff_drive_controller:
+  ros__parameters:
+    # 左侧车轮关节名称
+    left_wheel_names: ["left_wheel_joint"]
+    # 右侧车轮关节名称
+    right_wheel_names: ["right_wheel_joint"]
+
+    # 车轮间距(米)
+    wheel_separation: 0.17
+    # 每侧车轮数量(被注释掉)
+    #wheels_per_side: 1  # actually 2, but both are controlled by 1 signal
+    # 车轮半径(米)
+    wheel_radius: 0.032
+
+    # 车轮间距乘数(用于校准)
+    wheel_separation_multiplier: 1.0
+    # 左侧车轮半径乘数(用于校准)
+    left_wheel_radius_multiplier: 1.0
+    # 右侧车轮半径乘数(用于校准)
+    right_wheel_radius_multiplier: 1.0
+
+    # 里程计发布频率(Hz)
+    publish_rate: 50.0
+    # 里程计坐标系ID
+    odom_frame_id: odom
+    # 机器人基座坐标系ID
+    base_frame_id: base_footprint
+    # 位姿协方差对角线值[x, y, z, roll, pitch, yaw]
+    pose_covariance_diagonal : [0.001, 0.001, 0.0, 0.0, 0.0, 0.01]
+    # 速度协方差对角线值[x, y, z, roll, pitch, yaw]
+    twist_covariance_diagonal: [0.001, 0.0, 0.0, 0.0, 0.0, 0.01]
+
+    # 是否使用开环控制
+    open_loop: true
+    # 是否发布odom到base_footprint的tf变换
+    enable_odom_tf: true
+
+    # 速度命令超时时间(秒)
+    cmd_vel_timeout: 0.5
+    # 是否发布限制后的速度(被注释掉)
+    #publish_limited_velocity: true
+    # 是否使用带时间戳的速度命令
+    use_stamped_vel: false
+    # 速度滚动窗口大小(被注释掉)
+    #velocity_rolling_window_size: 10
